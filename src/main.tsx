@@ -12,6 +12,7 @@ import { useAuthStore } from '@/stores/authStore'
 import { handleServerError } from '@/utils/handle-server-error'
 import { FontProvider } from './context/font-context'
 import { ThemeProvider } from './context/theme-context'
+import { LanguageProvider } from './context/language-context'
 import './index.css'
 // Generated Routes
 import { routeTree } from './routeTree.gen'
@@ -90,9 +91,11 @@ if (!rootElement.innerHTML) {
     <StrictMode>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider defaultTheme='light' storageKey='vite-ui-theme'>
-          <FontProvider>
-            <RouterProvider router={router} />
-          </FontProvider>
+          <LanguageProvider defaultLanguage='zh-CN' storageKey='vite-ui-language'>
+            <FontProvider>
+              <RouterProvider router={router} />
+            </FontProvider>
+          </LanguageProvider>
         </ThemeProvider>
       </QueryClientProvider>
     </StrictMode>

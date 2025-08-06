@@ -24,6 +24,8 @@ import { Main } from '@/components/layout/main'
 import { ProfileDropdown } from '@/components/profile-dropdown'
 import { Search } from '@/components/search'
 import { ThemeSwitch } from '@/components/theme-switch'
+import { LanguageSwitch } from '@/components/language-switch'
+import { useTranslation } from '@/hooks/useTranslation'
 import { NewChat } from './components/new-chat'
 import { type ChatUser, type Convo } from './data/chat-types'
 // Fake Data
@@ -37,6 +39,7 @@ export default function Chats() {
   )
   const [createConversationDialogOpened, setCreateConversationDialog] =
     useState(false)
+  const { t } = useTranslation()
 
   // Filtered data based on the search query
   const filteredChatList = conversations.filter(({ fullName }) =>
@@ -68,6 +71,7 @@ export default function Chats() {
       <Header>
         <Search />
         <div className='ml-auto flex items-center space-x-4'>
+          <LanguageSwitch />
           <ThemeSwitch />
           <ProfileDropdown />
         </div>
@@ -80,7 +84,7 @@ export default function Chats() {
             <div className='bg-background sticky top-0 z-10 -mx-4 px-4 pb-3 shadow-md sm:static sm:z-auto sm:mx-0 sm:p-0 sm:shadow-none'>
               <div className='flex items-center justify-between py-2'>
                 <div className='flex gap-2'>
-                  <h1 className='text-2xl font-bold'>Inbox</h1>
+                  <h1 className='text-2xl font-bold'>{t('inbox')}</h1>
                   <IconMessages size={20} />
                 </div>
 
@@ -100,7 +104,7 @@ export default function Chats() {
                 <input
                   type='text'
                   className='w-full flex-1 bg-inherit text-sm focus-visible:outline-hidden'
-                  placeholder='Search chat...'
+                  placeholder={t('searchChat')}
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
@@ -287,14 +291,14 @@ export default function Chats() {
                         />
                       </Button>
                     </div>
-                    <label className='flex-1'>
-                      <span className='sr-only'>Chat Text Box</span>
-                      <input
-                        type='text'
-                        placeholder='Type your messages...'
-                        className='h-8 w-full bg-inherit focus-visible:outline-hidden'
-                      />
-                    </label>
+                      <label className='flex-1'>
+                        <span className='sr-only'>Chat Text Box</span>
+                        <input
+                          type='text'
+                          placeholder={t('typeMessage')}
+                          className='h-8 w-full bg-inherit focus-visible:outline-hidden'
+                        />
+                      </label>
                     <Button
                       variant='ghost'
                       size='icon'
@@ -304,7 +308,7 @@ export default function Chats() {
                     </Button>
                   </div>
                   <Button className='h-full sm:hidden'>
-                    <IconSend size={18} /> Send
+                    <IconSend size={18} /> {t('sendMessage')}
                   </Button>
                 </form>
               </div>
@@ -320,16 +324,16 @@ export default function Chats() {
                   <IconMessages className='size-8' />
                 </div>
                 <div className='space-y-2 text-center'>
-                  <h1 className='text-xl font-semibold'>Your messages</h1>
+                  <h1 className='text-xl font-semibold'>{t('yourMessages')}</h1>
                   <p className='text-muted-foreground text-sm'>
-                    Send a message to start a chat.
+                    {t('startChat')}
                   </p>
                 </div>
                 <Button
                   className='bg-blue-500 px-6 text-white hover:bg-blue-600'
                   onClick={() => setCreateConversationDialog(true)}
                 >
-                  Send message
+                  {t('sendMessage')}
                 </Button>
               </div>
             </div>
